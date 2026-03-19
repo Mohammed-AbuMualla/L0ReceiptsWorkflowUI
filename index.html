@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Receipt to QuickBooks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        input,
+        button {
+            margin: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Upload Receipt</h1>
+    <p>Choose an image or PDF of your receipt and submit — it will be processed via OCR and added to QuickBooks.</p>
+
+    <form id="receiptForm" action="https://n8n.nexusclimate.co/webhook-test/upload-receipt" method="POST"
+        enctype="multipart/form-data">
+        <input type="file" name="data" accept="image/*,.pdf" required>
+        <br>
+        <input type="text" name="realmId" placeholder="Enter QuickBooks Company ID(realmId)" required>
+        <br>
+        <button type="submit">Upload & Process</button>
+    </form>
+
+    <p id="status" style="margin-top: 20px; font-weight: bold;"></p>
+
+    <script>
+        const form = document.getElementById('receiptForm');
+        form.addEventListener('submit', function (e) {
+            document.getElementById('status').innerText = 'Uploading and processing... please wait.';
+
+            // Optional: validate realmId
+            const realmId = form.elements['realmId'].value.trim();
+            if (!realmId) {
+                e.preventDefault();
+                document.getElementById('status').innerText =
+                    'Please provide a valid QuickBooks Company ID (realmId).';
+                return false;
+            }
+        });
+    </script>
+</body>
+
+</html>
